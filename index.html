@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Diseño web profesional para emprendedores y negocios en Argentina. Sitios simples, modernos y adaptables a celular con contacto directo por WhatsApp.">
+    <meta name="keywords" content="diseño web, páginas web, desarrollo web, Argentina, WhatsApp">
+    <meta name="author" content="Silvana Dos Santos">
+    <title>Silvana Dos Santos | Diseño Web Profesional</title>
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #25d366;
+            --accent-color: #2d2d2d;
+            --text-dark: #333;
+            --text-light: #555;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.15);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.2);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.05)" stroke-width="1" fill="none"/></svg>');
+            opacity: 0.3;
+        }
+
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            text-align: center;
+            font-weight: 700;
+        }
+
+        section .subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        /* SOBRE MI */
+        #sobre-mi {
+            background: var(--white);
+            text-align: center;
+        }
+
+        #sobre-mi p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* SERVICIOS */
+        #servicios {
+            background: var(--bg-light);
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .servicio-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .servicio-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .servicio-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+        }
+
+        .servicio-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* PROYECTOS */
+        #proyectos {
+            background: var(--white);
+        }
+
+        .proyectos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .proyecto-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid #e0e0e0;
+        }
+
+        .proyecto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .proyecto-card .proyecto-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--white);
+        }
+
+        .proyecto-card .proyecto-content {
+            padding: 2rem;
+        }
+
+        .proyecto-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .proyecto-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .proyecto-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .proyecto-card .tag {
+            background: var(--bg-light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+
+        .btn-proyecto {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-proyecto:hover {
+            background: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        /* PRECIOS */
+        #precios {
+            background: var(--bg-light);
+        }
+
+        .precios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .precio-card {
+            background: var(--white);
+            padding: 3rem 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .precio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .precio-card.destacado {
+            border: 3px solid var(--secondary-color);
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .precio-card.destacado::before {
+            content: "⭐ Más Popular";
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .precio-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+        }
+
+        .precio-card .descripcion {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .precio-card .precio {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+        }
+
+        .precio-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .precio-card ul li {
+            padding: 0.6rem 0;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .precio-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .precio-card ul li::before {
+            content: "✓";
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-right: 0.8rem;
+        }
+
+        /* CONTACTO */
+        #contacto {
+            background: var(--white);
+            text-align: center;
+        }
+
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contacto-card {
+            background: var(--bg-light);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .contacto-card:hover {
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contacto-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contacto-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .contacto-card a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+        }
+
+        .contacto-card a:hover {
+            color: #1da851;
+        }
+
+        /* CTA */
+        #cta {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        #cta .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        #cta h2 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+
+        #cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--secondary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-cta:hover {
+            background: #1da851;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        footer .social-links {
+            margin-top: 1rem;
+        }
+
+        footer .social-links a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 0.8rem;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        footer .social-links a:hover {
+            opacity: 1;
+            color: var(--secondary-color);
+        }
+
+        /* WHATSAPP FLOTANTE */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: var(--secondary-color);
+            color: var(--white);
+            border-radius: 50%;
+            text-align: center;
+            font-size: 2.2rem;
+            line-height: 65px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            transition: var(--transition);
+            text-decoration: none;
+            animation: bounce 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background: #1da851;
+            transform: scale(1.15);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3.5rem 0;
+            }
+
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .precio-card.destacado {
+                transform: scale(1);
+            }
+
+            .proyectos-grid,
+            .servicios-grid,
+            .precios-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 58px;
+                height: 58px;
+                line-height: 58px;
+                font-size: 2rem;
+            }
+
+            #cta h2 {
+                font-size: 2rem;
+            }
+
+            #cta p {
+                font-size: 1.1rem;
+            }
+
+            .btn-cta {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 3.5rem 1.5rem 3rem;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            section h2 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <h1>Silvana Dos Santos</h1>
+            <p>Diseño Web • HTML & CSS</p>
+        </div>
+    </header>
+
+    <!-- SOBRE MI -->
+    <section id="sobre-mi">
+        <div class="container">
+            <h2>Diseño web para negocios</h2>
+            <p>
+                Creo páginas web simples, modernas y funcionales para emprendedores, comercios y profesionales que quieren presencia online y más clientes.
+            </p>
+            <p>
+                Me enfoco en sitios claros, rápidos y adaptados a celulares, con contacto directo por WhatsApp.
+            </p>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+        <div class="container">
+            <h2>Servicios</h2>
+            <p class="subtitle">Todo lo que necesitas para tu presencia digital</p>
+            
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <div class="icon">💼</div>
+                    <h3>Páginas para Negocios</h3>
+                    <p>Sitios web profesionales para emprendedores, comercios y profesionales que buscan más clientes.</p>
+                </div>
+                
+                <div class="servicio-card">
+                    <div class="icon">📱</div>
+                    <h3>Diseño Responsive</h3>
+                    <p>Tu página se ve perfecta en celulares, tablets y computadoras. Adaptación automática a cualquier pantalla.</p>
+                </div>
+                
+                <div class="servicio-card">
+                    <div class="icon">💬</div>
+                    <h3>Contacto Directo</h3>
+                    <p>Botón de WhatsApp integrado para que tus clientes te contacten fácilmente con un solo clic.</p>
+                </div>
+                
+                <div class="servicio-card">
+                    <div class="icon">⚡</div>
+                    <h3>Sitios Rápidos</h3>
+                    <p>Páginas optimizadas que cargan rápido, sin demoras. Mejor experiencia para tus visitantes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos">
+        <div class="container">
+            <h2>Trabajos Realizados</h2>
+            <p class="subtitle">Proyectos reales que ayudan a negocios a crecer</p>
+            
+            <div class="proyectos-grid">
+                <div class="proyecto-card">
+                    <div class="proyecto-image">✂️</div>
+                    <div class="proyecto-content">
+                        <h3>Peluquería Mariela</h3>
+                        <div class="tags">
+                            <span class="tag">Landing Page</span>
+                            <span class="tag">WhatsApp</span>
+                            <span class="tag">Responsive</span>
+                        </div>
+                        <p>
+                            Página web profesional para negocio real de peluquería. Incluye información de servicios, galería, horarios y contacto directo por WhatsApp. Diseño completamente adaptable a celular.
+                        </p>
+                        <a href="https://dossantossilvana23-cloud.github.io/peluqueria-mariela/" 
+                           target="_blank" 
+                           class="btn-proyecto">
+                            Ver Sitio →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Puedes agregar más proyectos aquí cuando los tengas -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PRECIOS -->
+    <section id="precios">
+        <div class="container">
+            <h2>Paquetes y Precios</h2>
+            <p class="subtitle">Elegí el plan que mejor se adapte a tu negocio</p>
+            
+            <div class="precios-grid">
+                <div class="precio-card">
+                    <h3>Básico</h3>
+                    <p class="descripcion">Presencia online simple</p>
+                    <div class="precio">$80.000 – $120.000</div>
+                    <ul>
+                        <li>Página de una sección</li>
+                        <li>Diseño responsive</li>
+                        <li>Botón de WhatsApp</li>
+                        <li>Información básica</li>
+                    </ul>
+                </div>
+                
+                <div class="precio-card destacado">
+                    <h3>Emprendedor</h3>
+                    <p class="descripcion">Web completa para tu negocio</p>
+                    <div class="precio">$150.000 – $220.000</div>
+                    <ul>
+                        <li>Múltiples secciones</li>
+                        <li>Galería de fotos</li>
+                        <li>Formulario de contacto</li>
+                        <li>Integración redes sociales</li>
+                        <li>Optimización SEO básica</li>
+                    </ul>
+                </div>
+                
+                <div class="precio-card">
+                    <h3>Profesional</h3>
+                    <p class="descripcion">Negocio digital en serio</p>
+                    <div class="precio">$250.000 – $350.000</div>
+                    <ul>
+                        <li>Todo lo anterior</li>
+                        <li>Diseño personalizado</li>
+                        <li>Blog o noticias</li>
+                        <li>Catálogo de productos</li>
+                        <li>SEO avanzado</li>
+                        <li>Soporte por 3 meses</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <div class="container">
+            <h2>Contacto</h2>
+            <p class="subtitle">¿Querés una página web para tu negocio o emprendimiento?</p>
+            
+            <div class="contacto-grid">
+                <div class="contacto-card">
+                    <div class="icon">📱</div>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/5493755348478" target="_blank">
+                        Escribime acá
+                    </a>
+                </div>
+                
+                <div class="contacto-card">
+                    <div class="icon">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:dossantossilvana23@gmail.com">
+                        dossantossilvana23@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section id="cta">
+        <div class="container">
+            <h2>¿Querés tu página web?</h2>
+            <p>
+                Escribime y vemos juntos una solución simple para tu negocio
+            </p>
+            <a href="https://wa.me/5493755348478" 
+               class="btn-cta" 
+               target="_blank">
+                Contactar por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Silvana Dos Santos - Diseño Web</p>
+            <p>Posadas, Misiones, Argentina</p>
+            <div class="social-links">
+                <a href="https://wa.me/5493755348478" target="_blank">WhatsApp</a>
+                <a href="mailto:dossantossilvana23@gmail.com">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/5493755348478" 
+       class="whatsapp-float" 
+       target="_blank" 
+       aria-label="Contactar por WhatsApp">
+        💬
+    </a>
+</body>
+</html>
